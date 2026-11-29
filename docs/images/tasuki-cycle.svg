@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1000" width="1840" height="1000" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"><rect width="1840" height="1000" fill="#FFFFFF"/><defs><marker id="ah1F2430" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2430"/></marker><marker id="ah0B2A7A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B2A7A"/></marker><marker id="ah2E9BE6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9BE6"/></marker><marker id="ah5B6270" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6270"/></marker></defs><text x="60" y="70" font-size="34" font-weight="bold" fill="#0B2A7A" text-anchor="start" >Tasuki – the AI SDLC cycle</text>
+<text x="60" y="102" font-size="17" font-weight="normal" fill="#5B6270" text-anchor="start" >Kanban flow with milestones · AI agents keep planning, building and verifying · humans review and release outside the loop · the delivery note is the sash passed from gate to gate</text>
+<rect x="70" y="370" width="190" height="120" rx="8" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2" />
+<rect x="76" y="356" width="190" height="120" rx="8" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2" />
+<rect x="82" y="342" width="190" height="120" rx="8" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2" />
+<rect x="88" y="328" width="190" height="120" rx="8" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2" />
+<text x="183" y="372" font-size="20" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Spec</text>
+<text x="183" y="398" font-size="14" font-weight="normal" fill="#5B6270" text-anchor="middle" >intent · acceptance</text>
+<text x="183" y="418" font-size="14" font-weight="normal" fill="#5B6270" text-anchor="middle" >criteria · non-goals</text>
+<text x="170" y="300" font-size="21" font-weight="bold" fill="#1F2430" text-anchor="middle" >Spec backlog</text>
+<text x="170" y="540" font-size="15" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Product Owner (human)</text>
+<text x="170" y="560" font-size="14" font-weight="normal" fill="#5B6270" text-anchor="middle" >owns executable specs</text>
+<path d="M285,440 L330,440" fill="none" stroke="#1F2430" stroke-width="3"  marker-end="url(#ah1F2430)"/>
+<circle cx="415" cy="440" r="80" fill="#E6F0FD" stroke="#0B2A7A" stroke-width="3" />
+<text x="415" y="425" font-size="17" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Refinement</text>
+<text x="415" y="446" font-size="17" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >&amp; planning</text>
+<text x="415" y="472" font-size="14" font-weight="normal" fill="#5B6270" text-anchor="middle" >2–3× per week</text>
+<rect x="335" y="545" width="160" height="52" rx="8" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="415" y="566" font-size="14" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Human gates</text>
+<text x="415" y="585" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >Specify · Design*</text>
+<path d="M497,440 L555,440" fill="none" stroke="#1F2430" stroke-width="3"  marker-end="url(#ah1F2430)"/>
+<circle cx="780" cy="460" r="243" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-dasharray="3 7"/>
+<path d="M815.6,258.1 A205,205 0 1 1 662.4,292.1" fill="none" stroke="#2E9BE6" stroke-width="30" stroke-linecap="round"/>
+<polygon points="701.7,264.5 645.2,267.5 679.6,316.6" fill="#2E9BE6"/>
+<text x="780" y="323" font-size="22" font-weight="bold" fill="#1F2430" text-anchor="middle" >Tasuki flow</text>
+<text x="780" y="347" font-size="14" font-weight="normal" fill="#5B6270" text-anchor="middle" >milestone ≈ 4 weeks</text>
+<path d="M794.0,380.8 A28,28 0 1 1 770.4,378.7" fill="none" stroke="#0B2A7A" stroke-width="4" stroke-linecap="round" marker-end="url(#ah0B2A7A)"/>
+<text x="780" y="411" font-size="13" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >24 h</text>
+<text x="824" y="411" font-size="15" font-weight="bold" fill="#0B2A7A" text-anchor="start" >Daily</text>
+<rect x="628.0" y="456" width="92" height="62" rx="8" fill="#EEF0F3" stroke="#6B7280" stroke-width="1.5" />
+<text x="674.0" y="483" font-size="16" font-weight="bold" fill="#1F2430" text-anchor="middle" >Plan</text>
+<text x="674.0" y="503" font-size="12" font-weight="normal" fill="#6B7280" text-anchor="middle" >AI agent</text>
+<path d="M721.0,487 L733.0,487" fill="none" stroke="#5B6270" stroke-width="1.5"  marker-end="url(#ah5B6270)"/>
+<rect x="734.0" y="456" width="92" height="62" rx="8" fill="#EEF0F3" stroke="#6B7280" stroke-width="1.5" />
+<text x="780.0" y="483" font-size="16" font-weight="bold" fill="#1F2430" text-anchor="middle" >Build</text>
+<text x="780.0" y="503" font-size="12" font-weight="normal" fill="#6B7280" text-anchor="middle" >AI agent</text>
+<path d="M827.0,487 L839.0,487" fill="none" stroke="#5B6270" stroke-width="1.5"  marker-end="url(#ah5B6270)"/>
+<rect x="840.0" y="456" width="92" height="62" rx="8" fill="#EEF0F3" stroke="#6B7280" stroke-width="1.5" />
+<text x="886.0" y="483" font-size="16" font-weight="bold" fill="#1F2430" text-anchor="middle" >Verify</text>
+<text x="886.0" y="503" font-size="12" font-weight="normal" fill="#6B7280" text-anchor="middle" >AI review</text>
+<text x="780" y="546" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >AI agents continue without waiting</text>
+<text x="780" y="564" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >Circuit breaker → engineer (human)</text>
+<circle cx="985" cy="245" r="56" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2.5" />
+<text x="985" y="241" font-size="15" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Demo</text>
+<text x="985" y="261" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >every 2 weeks</text>
+<circle cx="1000" cy="670" r="56" fill="#FFFFFF" stroke="#6B7280" stroke-width="2.5" />
+<text x="1000" y="666" font-size="15" font-weight="bold" fill="#1F2430" text-anchor="middle" >AI retro</text>
+<text x="1000" y="686" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >weekly</text>
+<circle cx="855" cy="740" r="56" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2.5" />
+<text x="855" y="736" font-size="15" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Human retro</text>
+<text x="855" y="756" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >every 2 weeks</text>
+<text x="1000" y="745" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="middle" >lessons learned / RCA</text>
+<text x="855" y="816" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="middle" >team health</text>
+<text x="545" y="745" font-size="15" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Kantoku (監督) coaches flow and cadence</text>
+<path d="M630,730 Q665,710 680,682" fill="none" stroke="#0B2A7A" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M1000,460 L1045,460" fill="none" stroke="#1F2430" stroke-width="3"  marker-end="url(#ah1F2430)"/>
+<rect x="1050" y="432" width="64" height="46" rx="6" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5" />
+<rect x="1057" y="425" width="64" height="46" rx="6" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5" />
+<rect x="1064" y="418" width="64" height="46" rx="6" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5" />
+<rect x="1071" y="411" width="64" height="46" rx="6" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5" />
+<text x="1103" y="440" font-size="14" font-weight="bold" fill="#6B7280" text-anchor="middle" >PR</text>
+<text x="1086" y="520" font-size="14" font-weight="bold" fill="#1F2430" text-anchor="middle" >Review queue</text>
+<text x="1086" y="538" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="middle" >WIP limit per</text>
+<text x="1086" y="553" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="middle" >PR reviewer</text>
+<path d="M1130,460 L1170,460" fill="none" stroke="#1F2430" stroke-width="3"  marker-end="url(#ah1F2430)"/>
+<rect x="1175" y="415" width="150" height="90" rx="10" fill="#E6F0FD" stroke="#0B2A7A" stroke-width="3" />
+<text x="1250" y="452" font-size="18" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Review</text>
+<text x="1250" y="476" font-size="12" font-weight="normal" fill="#0B2A7A" text-anchor="middle" >PR reviewer (human)</text>
+<path d="M1327,460 L1367,460" fill="none" stroke="#1F2430" stroke-width="3"  marker-end="url(#ah1F2430)"/>
+<rect x="1372" y="415" width="150" height="90" rx="10" fill="#E6F0FD" stroke="#0B2A7A" stroke-width="3" />
+<text x="1447" y="452" font-size="18" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Release</text>
+<text x="1447" y="476" font-size="12" font-weight="normal" fill="#0B2A7A" text-anchor="middle" >Release owner (human)</text>
+<path d="M1045,385 L1045,370 L1522,370 L1522,385" fill="none" stroke="#0B2A7A" stroke-width="2"/>
+<text x="1283" y="345" font-size="16" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Human decision gates · the bottleneck</text>
+<text x="1283" y="362" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="middle" >low-impact changes may auto-merge / auto-release under a pre-approved policy</text>
+<path d="M1524,460 L1570,460" fill="none" stroke="#1F2430" stroke-width="3"  marker-end="url(#ah1F2430)"/>
+<rect x="1575" y="395" width="195" height="130" rx="12" fill="#FFFFFF" stroke="#2E9BE6" stroke-width="3" />
+<text x="1672" y="432" font-size="17" font-weight="bold" fill="#1F2430" text-anchor="middle" >Milestone outcome</text>
+<text x="1672" y="458" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >working increment</text>
+<text x="1672" y="476" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >in production</text>
+<text x="1672" y="506" font-size="12" font-weight="bold" fill="#2E9BE6" text-anchor="middle" >spec-to-production lead time</text>
+<path d="M1672,527 L1672,625" fill="none" stroke="#1F2430" stroke-width="3"  marker-end="url(#ah1F2430)"/>
+<rect x="1565" y="630" width="215" height="120" rx="12" fill="#EEF0F3" stroke="#6B7280" stroke-width="1.5" />
+<text x="1672" y="665" font-size="18" font-weight="bold" fill="#1F2430" text-anchor="middle" >Operate &amp; Learn</text>
+<text x="1672" y="690" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >AI triage agent drafts fixes</text>
+<text x="1672" y="710" font-size="13" font-weight="normal" fill="#0B2A7A" text-anchor="middle" >on-call engineer (human) decides</text>
+<text x="1672" y="730" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >context &amp; guardrails updated</text>
+<path d="M1672,752 L1672,900 L170,900 L170,585" fill="none" stroke="#2E9BE6" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ah2E9BE6)"/>
+<text x="900" y="890" font-size="16" font-weight="bold" fill="#2E9BE6" text-anchor="middle" >Feedback: incidents, metrics and learnings become new specs</text>
+<path d="M513,400 h18 l8,8 v26 h-26 z" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="1.8"/>
+<path d="M531,400 v8 h8" fill="none" stroke="#0B2A7A" stroke-width="1.4"/>
+<text x="526" y="426" font-size="10" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >DN</text>
+<path d="M1009,413 h18 l8,8 v26 h-26 z" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.8"/>
+<path d="M1027,413 v8 h8" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="1022" y="439" font-size="10" font-weight="bold" fill="#6B7280" text-anchor="middle" >DN</text>
+<path d="M1334,413 h18 l8,8 v26 h-26 z" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="1.8"/>
+<path d="M1352,413 v8 h8" fill="none" stroke="#0B2A7A" stroke-width="1.4"/>
+<text x="1347" y="439" font-size="10" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >DN</text>
+<path d="M1534,413 h18 l8,8 v26 h-26 z" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="1.8"/>
+<path d="M1552,413 v8 h8" fill="none" stroke="#0B2A7A" stroke-width="1.4"/>
+<text x="1547" y="439" font-size="10" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >DN</text>
+<text x="780" y="582" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >AI agents sign the DN inside the loop</text>
+<rect x="60" y="944" width="26" height="18" rx="4" fill="#E6F0FD" stroke="#0B2A7A" stroke-width="2" />
+<text x="96" y="958" font-size="14" font-weight="normal" fill="#1F2430" text-anchor="start" >Human decision (accountable)</text>
+<rect x="330" y="944" width="26" height="18" rx="4" fill="#EEF0F3" stroke="#6B7280" stroke-width="1.5" />
+<text x="366" y="958" font-size="14" font-weight="normal" fill="#1F2430" text-anchor="start" >AI agent work</text>
+<line x1="510" y1="953" x2="546" y2="953" stroke="#2E9BE6" stroke-width="8" stroke-linecap="round"/>
+<text x="556" y="958" font-size="14" font-weight="normal" fill="#1F2430" text-anchor="start" >Tasuki flow (AI agents, continuous)</text>
+<path d="M860,936 h18 l8,8 v26 h-26 z" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="1.8"/>
+<path d="M878,936 v8 h8" fill="none" stroke="#0B2A7A" stroke-width="1.4"/>
+<text x="873" y="962" font-size="10" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >DN</text>
+<text x="894" y="958" font-size="14" font-weight="normal" fill="#1F2430" text-anchor="start" >Delivery note (DN): handed over and signed at every gate</text>
+<text x="1300" y="958" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="start" >* Design gate for high-impact changes only</text></svg>

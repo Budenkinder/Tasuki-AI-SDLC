@@ -4,7 +4,7 @@
 
 ## Tasuki and the AI-Augmented SDLC for a new Agile Operating Model
 
-Author: Resul Kocyigit · Current version: [PDF](Tasuki-AI-SDLC.pdf) · Last updated: 2026-11-15
+Author: Resul Kocyigit · Current version: [PDF](Tasuki-AI-SDLC.pdf) · Last updated: 2026-11-29
 
 > [!NOTE]
 > **This is a living document.** AI is changing every area of work, and specially the software delivery. Models, tools and practices move fast, so this operating model will keep changing as we learn. All thresholds and durations are starting hypotheses until they are validated with measured data. Changes are proposed and reviewed through pull requests.
@@ -93,7 +93,7 @@ Work moves from intent to production in ten phases. Humans hold the four princip
 
 ## Phase detail: human vs agent
 
-Each phase ends in a gate. A gate passes only on evidence, never on an AI agent saying it is done. Most gates pass automatically on evidence from the CI pipeline or the AI review agents; a human decides only where judgement or accountability is needed (see Gate type).
+Each phase ends in a gate. A gate passes only on evidence, never on an AI agent saying it is done. Most gates pass automatically on evidence from the CI pipeline or the AI review agents; a human decides only where judgement or accountability is needed (see Gate type). Every gate hands the change on with a delivery note (see below).
 
 | Phase    | Human does                                                                                                                          | AI agent does                                                                                                   | Output                       | Gate (exit criteria)                                                                                                                                        | Gate type                                                                           |
 |----------|-------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
@@ -111,6 +111,26 @@ Each phase ends in a gate. A gate passes only on evidence, never on an AI agent 
 **Gate evidence.** Each gate adds its own evidence to one change record that travels with the change, so the record grows from the first gate to the last. At Release it contains all information.
 
 **These could be:** change ID, spec/ADR version, impact level, data classification, AI agent and model versions, identity and tool permissions, test artifacts, findings and how they were handled, human decisions, deployment artifact digest, timestamps and policy version. Retention and access rules come from the organization's compliance policy.
+
+**Delivery note (DN).** Each gate hands the change on with a delivery note: a short, plain-language summary for the people who sign, written for subject-matter experts, not only for technical experts. It works for any type of artifact (code, diagram, text) and gives every gate the same entry point. Like the sash in an ekiden, it travels with the work from gate to gate. The AI agent drafts it from the gate evidence, so nothing is written twice: the gate evidence stays the complete record, the delivery note is its summary and the handover record in the audit trail.
+
+- Each gate adds one short block, newest on top; the whole note stays about half a page. Details stay in the linked evidence, never in the note.
+- The build loop (Plan, Build, Verify) counts as one gate: during the loop, the AI agents sign off their steps. When the PR is approved, the DN is updated with the sign-off of the PR reviewer (human).
+- At every human gate, the human in the loop (expert) signs the DN. Signing it is the gate decision, not an extra step.
+- The AI agent must flag every deviation between what was asked and what was done.
+- Low-impact changes on the auto path also get a DN; the sign-off names the pre-approved policy and its policy owner (human).
+- The Product Owner (human) can open the DN at any time to see the current status. It can also be attached to the ticket (e.g. Jira).
+
+Content of each block:
+
+| Field | What it contains |
+| --- | --- |
+| Link + version | Link to the artifact and its version (commit SHA) |
+| From gate / to gate | Where the change comes from and where it goes, e.g. build loop → Review |
+| Asked vs. done | What the spec asked for and what was delivered; deviations are flagged |
+| Decisions and open questions | Decisions made at this gate; questions still open and who owns them |
+| Evidence | Tests and checks passed, findings and how they were handled (as links) |
+| Signed off by | The human who approves, with date; within the build loop the AI agent; on the auto path the policy and its policy owner |
 
 ## Adversarial review & verification layer
 
@@ -183,6 +203,10 @@ AI agents also have an impact on team size. For example, a new project team no l
 ## Tasuki: the agile way of working for the AI SDLC
 
 Working name: **Tasuki** (襷). In an ekiden, the Japanese relay race, runners pass a sash called tasuki from one to the next. In this way of working, work is passed the same way between people (human) and AI agents at each gate. It combines Kanban-style flow, milestones as the planning unit and a fixed cadence for refinement, demo and retros.
+
+![Tasuki cycle: AI agents plan, build and verify inside the loop; humans review and release outside it; the delivery note is handed over at every gate](docs/images/tasuki-cycle.png)
+
+AI agents keep planning, building and verifying inside the Tasuki loop. Review and Release sit outside it, because these human decisions are the bottleneck. The delivery note (DN) is handed over and signed at every gate.
 
 | Event                   | Cadence                             | Purpose                                                                                |
 |-------------------------|-------------------------------------|----------------------------------------------------------------------------------------|
@@ -319,6 +343,7 @@ Terms marked in the text are explained here.
 | CI                      | Continuous Integration: an automated pipeline that builds and tests every code change; here it runs the deterministic checks.                                                                                       |
 | Circuit breaker         | A limit that stops an AI agent's fix loop (e.g. max fix rounds, time without progress or token budget) and hands over to the engineer (human).                                                                      |
 | Decision gate           | A checkpoint where a named person (human) must approve before work moves on to the next phase (Specify, Design for high-impact changes, Review, Release).                                                           |
+| Delivery note (DN)      | A short, plain-language handover record that travels with a change from gate to gate: link and version, from/to gate, asked vs. done, decisions and open questions, evidence and who signed off. Drafted by the AI agent, signed by the human at each human gate. |
 | DORA                    | DevOps Research and Assessment: the four standard delivery metrics — lead time for changes, deployment frequency, change failure rate and time to restore.                                                          |
 | Ekiden                  | A Japanese long-distance relay race in which runners pass a sash (tasuki) from one to the next.                                                                                                                     |
 | Finder AI agent         | An AI review agent that acts as the red team: it assumes the code has bugs and searches for them, each with one angle (e.g. correctness, security).                                                                 |
