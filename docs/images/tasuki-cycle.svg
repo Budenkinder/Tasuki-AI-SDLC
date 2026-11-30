@@ -79,6 +79,10 @@
 <path d="M1045,385 L1045,370 L1522,370 L1522,385" fill="none" stroke="#0B2A7A" stroke-width="2"/>
 <text x="1283" y="345" font-size="16" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Human decision gates · the bottleneck</text>
 <text x="1283" y="362" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="middle" >low-impact changes may auto-merge / auto-release under a pre-approved policy</text>
+<path d="M1250,507 L1250,670 L1062,670" fill="none" stroke="#2E9BE6" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah2E9BE6)"/>
+<text x="1262" y="600" font-size="13" font-weight="bold" fill="#2E9BE6" text-anchor="start" >Review findings → AI retro</text>
+<text x="1262" y="618" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="start" >e.g. unexpected outcome,</text>
+<text x="1262" y="634" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="start" >something went wrong</text>
 <path d="M1524,460 L1570,460" fill="none" stroke="#1F2430" stroke-width="3"  marker-end="url(#ah1F2430)"/>
 <rect x="1575" y="395" width="195" height="130" rx="12" fill="#FFFFFF" stroke="#2E9BE6" stroke-width="3" />
 <text x="1672" y="432" font-size="17" font-weight="bold" fill="#1F2430" text-anchor="middle" >Milestone outcome</text>
