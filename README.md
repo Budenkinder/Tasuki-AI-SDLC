@@ -21,7 +21,7 @@ Kanban-style flow and milestones of about four weeks as the planning unit. Roles
 
 ## Constitution
 
-An AI SDLC needs a constitution before it starts: [`constitution.org.md`](constitution.org.md). It sets the non-negotiable principles (security, quality and resilience first) at organization level. It gives the SDLC agents a safe environment with clear boundaries they must not cross, and it gives the platform / SDLC owners (human) the binding frame for how they build, run and change the AI SDLC. Each project turns these principles into concrete rules in its own project constitution, which may be stricter but never weaker.
+An AI SDLC needs a constitution before it starts: [`constitution.org.md`](constitution.org.md). It sets the non-negotiable principles at organization level, for example security, quality and resilience first. It gives the SDLC agents a safe environment with clear boundaries they must not cross, and it gives the platform / SDLC owners (human) the binding frame for how they build, run and change the AI SDLC. Each project turns these principles into concrete rules in its own project constitution, which may be stricter but never weaker.
 
 ## How this document was created
 
