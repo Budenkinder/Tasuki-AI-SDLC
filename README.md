@@ -19,6 +19,10 @@ Kanban-style flow and milestones of about four weeks as the planning unit. Roles
 
 **The AI-augmented SDLC process.** Ten phases from Discover to Learn. Humans hold four decision gates (Specify, Design, Review, Release), and AI agents plan, build, verify and triage. Every phase passes only on evidence, supported by adversarial review, a circuit breaker and full traceability. See [The workflow end to end](#the-workflow-end-to-end) and [Phase detail](#phase-detail-human-vs-agent).
 
+## Constitution
+
+An AI SDLC needs a constitution before it starts: [`constitution.org.md`](constitution.org.md). It sets the non-negotiable principles (security, quality and resilience first) at organization level. It gives the SDLC agents a safe environment with clear boundaries they must not cross, and it gives the platform / SDLC owners (human) the binding frame for how they build, run and change the AI SDLC. Each project turns these principles into concrete rules in its own project constitution, which may be stricter but never weaker.
+
 ## How this document was created
 
 This document is based on my own research and my experience in software engineering and agile roles. I wrote the first version myself and then had Claude (Anthropic) and ChatGPT (OpenAI) challenge it. I decided on every proposal and change; Claude added the agreed text to the document. The overall idea, the selection of criteria and metrics and how they fit together come from my own research; established concepts such as the DORA metrics are named as such.
@@ -26,6 +30,7 @@ This document is based on my own research and my experience in software engineer
 ## Contents
 
 - [Main outcome](#main-outcome)
+- [Constitution](#constitution)
 - [How this document was created](#how-this-document-was-created)
 - [Purpose & principles](#purpose--principles)
 - [AI agent sandboxes and identities](#ai-agent-sandboxes-and-identities)
