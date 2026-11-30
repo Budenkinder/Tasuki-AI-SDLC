@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1055" width="1840" height="1055" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"><rect width="1840" height="1055" fill="#FFFFFF"/><defs><marker id="ah1F2430" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2430"/></marker><marker id="ah0B2A7A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B2A7A"/></marker><marker id="ah2E9BE6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9BE6"/></marker><marker id="ah5B6270" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6270"/></marker></defs><text x="60" y="70" font-size="34" font-weight="bold" fill="#0B2A7A" text-anchor="start" >Tasuki – the AI SDLC cycle</text>
 <text x="60" y="102" font-size="17" font-weight="normal" fill="#5B6270" text-anchor="start" >Kanban flow with milestones · AI agents keep planning, building and verifying · humans review and release outside the loop · the delivery note is the sash passed from gate to gate</text>
 <g id="roof">
-<path d="M60,215 L920,135 L1780,215 Z" fill="#E6F0FD" stroke="#0B2A7A" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="920" y="182" font-size="19" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Constitution (constitution.org.md)</text>
-<text x="920" y="204" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >Non-negotiable principles, e.g. security, quality and resilience first · frames every phase, gate and AI agent</text>
+<rect x="60" y="140" width="1720" height="75" rx="10" fill="#E6F0FD" stroke="#0B2A7A" stroke-width="2.5" />
+<text x="920" y="173" font-size="19" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Constitution (constitution.org.md)</text>
+<text x="920" y="197" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >Non-negotiable principles, e.g. security, quality and resilience first · frames every phase, gate and AI agent</text>
 </g>
 <g transform="translate(0,55)">
 <rect x="70" y="370" width="190" height="120" rx="8" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2" />
