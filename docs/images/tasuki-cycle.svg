@@ -54,7 +54,7 @@
 <text x="1000" y="686" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >weekly</text>
 <circle cx="855" cy="740" r="56" fill="#FFFFFF" stroke="#0B2A7A" stroke-width="2.5" />
 <text x="855" y="736" font-size="15" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Human retro</text>
-<text x="855" y="756" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >every 2 weeks</text>
+<text x="855" y="756" font-size="13" font-weight="normal" fill="#5B6270" text-anchor="middle" >weekly</text>
 <text x="1000" y="745" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="middle" >lessons learned / RCA</text>
 <text x="855" y="816" font-size="12" font-weight="normal" fill="#5B6270" text-anchor="middle" >team health</text>
 <text x="545" y="745" font-size="15" font-weight="bold" fill="#0B2A7A" text-anchor="middle" >Kantoku (監督) coaches flow and cadence</text>
