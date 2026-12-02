@@ -4,7 +4,7 @@
 
 ## Tasuki and the AI-Augmented SDLC for a new Agile Operating Model
 
-Author: Resul Kocyigit · Current version: [PDF](Tasuki-AI-SDLC.pdf) · Last updated: 2026-11-29
+Author: Resul Kocyigit · Current version: [PDF](Tasuki-AI-SDLC.pdf) · Last updated: 2026-12-02
 
 > [!NOTE]
 > **This is a living document.** AI is changing every area of work, and specially the software delivery. Models, tools and practices move fast, so this operating model will keep changing as we learn. All thresholds and durations are starting hypotheses until they are validated with measured data. Changes are proposed and reviewed through pull requests.
@@ -15,6 +15,7 @@ Author: Resul Kocyigit · Current version: [PDF](Tasuki-AI-SDLC.pdf) · Last upd
 The main outcome of the document are processual & role and responsiblity & accountability changes.
 
 ## Tasuki (襷), the agile way of working for the AI SDLC.
+
 Kanban-style flow and milestones of about four weeks as the planning unit. Roles include the Kantoku (coach) and the AI Enablement / platform role. See [Tasuki](#tasuki-the-agile-way-of-working-for-the-ai-sdlc).
 
 **The AI-augmented SDLC process.** Ten phases from Discover to Learn. Humans hold four decision gates (Specify, Design, Review, Release), and AI agents plan, build, verify and triage. Every phase passes only on evidence, supported by adversarial review, a circuit breaker and full traceability. See [The workflow end to end](#the-workflow-end-to-end) and [Phase detail](#phase-detail-human-vs-agent).
@@ -83,7 +84,7 @@ The governed AI Infrastructure underneath (network, model catalog, cost controls
 
 | Rule                    | What it means                                                                                      |
 |-------------------------|----------------------------------------------------------------------------------------------------|
-| Identity                | One non-human identity per AI agent role, set up by the dev team.                              |
+| Identity                | One non-human identity per AI agent role, set up by the dev team.                                  |
 | No stored secrets       | Short-lived credentials only; details are defined by the security department.                      |
 | No production access    | No AI agent can merge, release or write to production.                                             |
 | Logging                 | Every action and behavior is logged under the AI agent's identity, which also provides provenance. |
@@ -97,6 +98,27 @@ The governed AI Infrastructure underneath (network, model catalog, cost controls
 Work moves from intent to production in ten phases. Humans hold the four principal decision gates: Specify, Design, Review, Release. Discover, Operate and Learn also end with a human check, but these steer the work rather than release it into the next phase.
 
 ## Phase detail: human vs agent
+
+How often a human steps in depends on two things: how much the team trusts the AI SDLC, and how critical the project is. A named human stays accountable in every case; only the number of human gates changes.
+
+**Autonomy levels: trust × criticality**
+
+|                                        | Normal criticality                                                                                                                | Critical (e.g. cloud infrastructure, or direct impact on customers)                                 |
+|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| **Phase 1: build trust** (new AI SDLC) | Human in the loop at every gate                                                                                                   | Human in the loop at every gate                                                                     |
+| **Phase 2: trust established**         | Human in the loop only at the start (spec) and at the end (output after the PR review); the project runs with very minimal effort | Low-impact changes pass the gate automatically; medium- and high-impact changes need human approval |
+
+- **Phase 1 (build trust):** every new AI SDLC starts here. A human is in the loop at every gate (see the phase table below). The team learns where the AI agents are reliable and collects the measured data needed to build trust.
+
+- **Entering Phase 2:** trust is earned with measured data, not by feeling. *Starting hypotheses*: over 4–8 weeks the AI review hit rate is stable, the AI agent first-pass acceptance rate is high, there are no escaped critical defects, and the change failure rate is at or below the baseline.
+
+- **Or back to Phase 1:** after a serious incident, or when these metrics drop, the project returns to Phase 1 until trust is earned again.
+
+- The organization constitution defines which projects count as critical; the project constitution states which phase the project is in. The delivery note is created in both phases.
+
+**Phase 1: every gate**
+
+The table below shows Phase 1 (every gate). In Phase 2 the gates are reduced as described in Autonomy levels above.
 
 Each phase ends in a gate. A gate passes only on evidence, never on an AI agent saying it is done. Most gates pass automatically on evidence from the CI pipeline or the AI review agents; a human decides only where judgement or accountability is needed (see Gate type). Every gate hands the change on with a delivery note (see below).
 
@@ -120,22 +142,27 @@ Each phase ends in a gate. A gate passes only on evidence, never on an AI agent 
 **Delivery note (DN).** Each gate hands the change on with a delivery note: a short, plain-language summary for the people who sign, written for subject-matter experts, not only for technical experts. It works for any type of artifact (code, diagram, text) and gives every gate the same entry point. Like the sash in an ekiden, it travels with the work from gate to gate. The AI agent drafts it from the gate evidence, so nothing is written twice: the gate evidence stays the complete record, the delivery note is its summary and the handover record in the audit trail.
 
 - Each gate adds one short block, newest on top; the whole note stays about half a page. Details stay in the linked evidence, never in the note.
+
 - The build loop (Plan, Build, Verify) counts as one gate: during the loop, the AI agents sign off their steps. When the PR is approved, the DN is updated with the sign-off of the PR reviewer (human).
+
 - At every human gate, the human in the loop (expert) signs the DN. Signing it is the gate decision, not an extra step.
+
 - The AI agent must flag every deviation between what was asked and what was done.
+
 - Low-impact changes on the auto path also get a DN; the sign-off names the pre-approved policy and its policy owner (human).
+
 - The Product Owner (human) can open the DN at any time to see the current status. It can also be attached to the ticket (e.g. Jira).
 
 Content of each block:
 
-| Field | What it contains |
-| --- | --- |
-| Link + version | Link to the artifact and its version (commit SHA) |
-| From gate / to gate | Where the change comes from and where it goes, e.g. build loop → Review |
-| Asked vs. done | What the spec asked for and what was delivered; deviations are flagged |
-| Decisions and open questions | Decisions made at this gate; questions still open and who owns them |
-| Evidence | Tests and checks passed, findings and how they were handled (as links) |
-| Signed off by | The human who approves, with date; within the build loop the AI agent; on the auto path the policy and its policy owner |
+| Field                        | What it contains                                                                                                        |
+|------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| Link + version               | Link to the artifact and its version (commit SHA)                                                                       |
+| From gate / to gate          | Where the change comes from and where it goes, e.g. build loop → Review                                                 |
+| Asked vs. done               | What the spec asked for and what was delivered; deviations are flagged                                                  |
+| Decisions and open questions | Decisions made at this gate; questions still open and who owns them                                                     |
+| Evidence                     | Tests and checks passed, findings and how they were handled (as links)                                                  |
+| Signed off by                | The human who approves, with date; within the build loop the AI agent; on the auto path the policy and its policy owner |
 
 ## Adversarial review & verification layer
 
@@ -151,12 +178,11 @@ Verification runs in three layers (see below), cheapest (time & costs) first. A 
 
     1.  *Find:* start the review with one independent AI finder agent. Scale to 3–5 AI finder agents reading the diff in parallel only if measured data shows they catch more real bugs than they add in latency, cost and noise, each with one angle (correctness vs spec, security, performance, edge cases, maintainability).
 
-    2.  *Refute:* every finding goes to a fresh AI refute agent told to prove it wrong against the real code. Cross-model check (high-impact changes only) *—* an AI finder agent on a different model family reviews the code the AI coding agent wrote, because models share blind spots within a family. This reduces correlated errors but does not guarantee correctness. Only reproducible or clearly argued findings survive.
+    2.  *Refute:* every finding goes to a fresh AI refute agent told to prove it wrong against the real code. Cross-model check (high-impact changes only) — an AI finder agent on a different model family reviews the code the AI coding agent wrote, because models share blind spots within a family. This reduces correlated errors but does not guarantee correctness. Only reproducible or clearly argued findings survive.
 
     3.  *Report:* a reporting AI agent deduplicates the survivors, ranks them by severity and posts them to the PR as "confirmed" or "plausible".
 
-3.  **Human review** — the PR reviewer (human) checks against the spec, not line by line: does it do what was asked, is the design right, is the risk acceptable.
-    For high-impact changes the PR reviewer (human) also inspects auth, IAM, cryptography, network policy, data protection and infrastructure changes in detail.
+3.  **Human review** — the PR reviewer (human) checks against the spec, not line by line: does it do what was asked, is the design right, is the risk acceptable. For high-impact changes the PR reviewer (human) also inspects auth, IAM, cryptography, network policy, data protection and infrastructure changes in detail.
 
 **How findings are handled**
 
@@ -209,7 +235,7 @@ AI agents also have an impact on team size. For example, a new project team no l
 
 Working name: **Tasuki** (襷). In an ekiden, the Japanese relay race, runners pass a sash called tasuki from one to the next. In this way of working, work is passed the same way between people (human) and AI agents at each gate. It combines Kanban-style flow, milestones as the planning unit and a fixed cadence for refinement, demo and retros.
 
-![Tasuki cycle: AI agents plan, build and verify inside the loop; humans review and release outside it; the delivery note is handed over at every gate](docs/images/tasuki-cycle.png)
+![Tasuki cycle under the constitution: AI agents plan, build and verify inside the loop; humans review and release outside it; review findings feed the weekly AI retro; the delivery note is handed over at every gate](docs/images/tasuki-cycle.png)
 
 AI agents keep planning, building and verifying inside the Tasuki loop. Review and Release sit outside it, because these human decisions are the bottleneck. The delivery note (DN) is handed over and signed at every gate.
 
@@ -252,18 +278,18 @@ AI agents keep planning, building and verifying inside the Tasuki loop. Review a
 
 The table below compares today's agile elements with how they work in Tasuki.
 
-| Element             | Today                        | AI-augmented                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|---------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Backlog item        | User story                   | Executable spec: intent, acceptance criteria, non-goals, impact level — the AI coding agent can start from it                                                                                                                                                                                                                                                                                                                                                              |
-| Refinement          | 1h/week, story points        | Most important ceremony, 2–3 sessions/week. Same purpose, higher stakes: the AI coding agent builds directly from the spec and fills gaps with guesses, so every gap must be closed here. An AI agent points out missing edge cases; PO + team (human) decide when the spec is "ready"                                                                                                                                                                                     |
-| Definition of Ready | Story understood             | Spec testable, approved, impact assessed, context (ADRs, docs) linked                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Definition of Done  | Code reviewed, tests pass    | Today's criteria, plus: AI agent adversarial review passed, provenance logged by CI pipeline and approved/merged by human (or auto-merged under a pre-approved policy for low-impact changes)                                                                                                                                                                                                                                                                              |
-| Estimation          | Story points on build effort | Forecast with throughput (items done per week) and cycle time (start to production). Story points are optional: planning poker can be kept as a spec-understanding check — a big spread (e.g. 2 vs 13) means the team doesn't share the same picture of the deliverable, so refine the spec before the AI coding agent starts                                                                                                                                              |
-| Planning            | Commit to scope              | Commit to a milestone (an outcome of about 4 weeks), not to a fixed list of items. Ready specs are pulled into flow 2–3× per week; items can be added, swapped or dropped as long as they serve the milestone.                                                                                                                                                                                                                                                             |
-| Daily               | Status round                 | Flow and blockers: what is waiting on a human decision or review.                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Review / demo       | Show increments              | Every 2 weeks: show progress towards the milestone, outcomes + metrics                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Element             | Today                        | AI-augmented                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|---------------------|------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Backlog item        | User story                   | Executable spec: intent, acceptance criteria, non-goals, impact level — the AI coding agent can start from it                                                                                                                                                                                                                                                                                                                                                       |
+| Refinement          | 1h/week, story points        | Most important ceremony, 2–3 sessions/week. Same purpose, higher stakes: the AI coding agent builds directly from the spec and fills gaps with guesses, so every gap must be closed here. An AI agent points out missing edge cases; PO + team (human) decide when the spec is "ready"                                                                                                                                                                              |
+| Definition of Ready | Story understood             | Spec testable, approved, impact assessed, context (ADRs, docs) linked                                                                                                                                                                                                                                                                                                                                                                                               |
+| Definition of Done  | Code reviewed, tests pass    | Today's criteria, plus: AI agent adversarial review passed, provenance logged by CI pipeline and approved/merged by human (or auto-merged under a pre-approved policy for low-impact changes)                                                                                                                                                                                                                                                                       |
+| Estimation          | Story points on build effort | Forecast with throughput (items done per week) and cycle time (start to production). Story points are optional: planning poker can be kept as a spec-understanding check — a big spread (e.g. 2 vs 13) means the team doesn't share the same picture of the deliverable, so refine the spec before the AI coding agent starts                                                                                                                                       |
+| Planning            | Commit to scope              | Commit to a milestone (an outcome of about 4 weeks), not to a fixed list of items. Ready specs are pulled into flow 2–3× per week; items can be added, swapped or dropped as long as they serve the milestone.                                                                                                                                                                                                                                                      |
+| Daily               | Status round                 | Flow and blockers: what is waiting on a human decision or review.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Review / demo       | Show increments              | Every 2 weeks: show progress towards the milestone, outcomes + metrics                                                                                                                                                                                                                                                                                                                                                                                              |
 | Retro               | Team process                 | Split into two. (1) Human retro, weekly: team health, people (human) only, e.g. review fatigue, skill loss, unclear ownership of AI-written code, trust in AI output. (2) AI retro, weekly: a lessons-learned / RCA session led top-down by people (human) on AI agent behaviour, e.g. wrong guesses from vague specs, noisy reviews, tripped circuit breakers. The AI agent cannot reflect on its own behaviour, so fixes go into prompts, skills or context files |
-| WIP limits          | Per person                   | Per PR reviewer (human) — AI agents can open more PRs than humans can review                                                                                                                                                                                                                                                                                                                                                                                               |
+| WIP limits          | Per person                   | Per PR reviewer (human) — AI agents can open more PRs than humans can review                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Include / exclude
 
@@ -271,18 +297,18 @@ Add what protects intent and verification; drop rituals that only existed becaus
 
 **Include (new or upgraded)**
 
-| Practice                                                                                                                                              | Why                                                                                                                                                                        |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Spec-driven development (spec in repo, versioned)                                                                                                     | AI agents need precise intent; AI review agents and the PR reviewer (human) need something to check against                                                                |
-| Context engineering: CLAUDE.md / AGENTS.md, skills, ADRs per repo                                                                                     | Biggest single lever on AI agent output quality: the AI agent learns the repo's conventions, architecture and past decisions, so it writes code that fits and guesses less |
-| Adversarial review by multiple AI agents in CI                                                                                                        | Catches bugs before the PR reviewer (human) spends time; filters false positives                                                                                           |
-| Impact-based gates per change                                                                                                                         | Light gates for low impact, heavy for IAM, payments, data, etc.                                                                                                            |
-| Sandboxed AI agent execution (worktrees, containers, scoped credentials); see [AI agent sandboxes and identities](#ai-agent-sandboxes-and-identities) | Limits blast radius of a wrong or manipulated AI agent                                                                                                                     |
-| Provenance logging (model, spec, approver per PR)                                                                                                     | Audit, incident analysis                                                                                                                                                   |
-| Prompt-injection & supply-chain controls                                                                                                              | AI agents read untrusted input (issues, web, dependencies)                                                                                                                 |
-| Evals for AI features you ship                                                                                                                        | AI features need regression tests on behaviour, not just code                                                                                                              |
-| AI cost / FinOps per team                                                                                                                             | Token spend scales with usage; make it visible                                                                                                                             |
-| Deliberate skill-keeping (manual coding katas, rotation on hard tasks), avoid senior expert bottlenecks                                               | Engineers (human) keep the judgement needed to review AI agent output                                                                                                      |
+| Practice                                                                                                        | Why                                                                                                                                                                        |
+|-----------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Spec-driven development (spec in repo, versioned)                                                               | AI agents need precise intent; AI review agents and the PR reviewer (human) need something to check against                                                                |
+| Context engineering: CLAUDE.md / AGENTS.md, skills, ADRs per repo                                               | Biggest single lever on AI agent output quality: the AI agent learns the repo's conventions, architecture and past decisions, so it writes code that fits and guesses less |
+| Adversarial review by multiple AI agents in CI                                                                  | Catches bugs before the PR reviewer (human) spends time; filters false positives                                                                                           |
+| Impact-based gates per change                                                                                   | Light gates for low impact, heavy for IAM, payments, data, etc.                                                                                                            |
+| Sandboxed AI agent execution (worktrees, containers, scoped credentials); see AI agent sandboxes and identities | Limits blast radius of a wrong or manipulated AI agent                                                                                                                     |
+| Provenance logging (model, spec, approver per PR)                                                               | Audit, incident analysis                                                                                                                                                   |
+| Prompt-injection & supply-chain controls                                                                        | AI agents read untrusted input (issues, web, dependencies)                                                                                                                 |
+| Evals for AI features you ship                                                                                  | AI features need regression tests on behaviour, not just code                                                                                                              |
+| AI cost / FinOps per team                                                                                       | Token spend scales with usage; make it visible                                                                                                                             |
+| Deliberate skill-keeping (manual coding katas, rotation on hard tasks), avoid senior expert bottlenecks         | Engineers (human) keep the judgement needed to review AI agent output                                                                                                      |
 
 **Exclude or reduce**
 
@@ -336,33 +362,33 @@ Measure flow and quality, not output volume. Keep DORA as the backbone and add A
 
 Terms marked in the text are explained here.
 
-| Term                    | Meaning                                                                                                                                                                                                             |
-|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ADR                     | Architecture Decision Record: a short document that records an architecture decision, its context and why it was chosen.                                                                                            |
-| Adversarial review      | Code review that applies the red-team idea: finder AI agents attack the code and assume it has bugs, refute AI agents try to prove each finding wrong. Only findings that survive both sides are reported.          |
-| AI coding agent         | The AI agent that implements a task from the spec and ADR in its own sandbox; it writes only to its own branch.                                                                                                     |
-| AI review agents        | Umbrella term for the three AI agent roles in adversarial review: finder, refuter and reporter.                                                                                                                     |
-| AI triage agent         | The AI agent in the Operate phase that reads logs and alerts, correlates incidents and drafts a fix PR; it cannot release.                                                                                          |
-| AI verdict              | An AI agent's judgement that something is right or wrong, without a reproduction or test output as evidence; not enough on its own.                                                                                 |
-| AI-augmented SDLC       | An SDLC in which AI agents do most of the build, test and first-pass review work, while humans own intent, decisions and accountability.                                                                            |
-| CI                      | Continuous Integration: an automated pipeline that builds and tests every code change; here it runs the deterministic checks.                                                                                       |
-| Circuit breaker         | A limit that stops an AI agent's fix loop (e.g. max fix rounds, time without progress or token budget) and hands over to the engineer (human).                                                                      |
-| Decision gate           | A checkpoint where a named person (human) must approve before work moves on to the next phase (Specify, Design for high-impact changes, Review, Release).                                                           |
+| Term                    | Meaning                                                                                                                                                                                                                                                           |
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ADR                     | Architecture Decision Record: a short document that records an architecture decision, its context and why it was chosen.                                                                                                                                          |
+| Adversarial review      | Code review that applies the red-team idea: finder AI agents attack the code and assume it has bugs, refute AI agents try to prove each finding wrong. Only findings that survive both sides are reported.                                                        |
+| AI coding agent         | The AI agent that implements a task from the spec and ADR in its own sandbox; it writes only to its own branch.                                                                                                                                                   |
+| AI review agents        | Umbrella term for the three AI agent roles in adversarial review: finder, refuter and reporter.                                                                                                                                                                   |
+| AI triage agent         | The AI agent in the Operate phase that reads logs and alerts, correlates incidents and drafts a fix PR; it cannot release.                                                                                                                                        |
+| AI verdict              | An AI agent's judgement that something is right or wrong, without a reproduction or test output as evidence; not enough on its own.                                                                                                                               |
+| AI-augmented SDLC       | An SDLC in which AI agents do most of the build, test and first-pass review work, while humans own intent, decisions and accountability.                                                                                                                          |
+| CI                      | Continuous Integration: an automated pipeline that builds and tests every code change; here it runs the deterministic checks.                                                                                                                                     |
+| Circuit breaker         | A limit that stops an AI agent's fix loop (e.g. max fix rounds, time without progress or token budget) and hands over to the engineer (human).                                                                                                                    |
+| Decision gate           | A checkpoint where a named person (human) must approve before work moves on to the next phase (Specify, Design for high-impact changes, Review, Release).                                                                                                         |
 | Delivery note (DN)      | A short, plain-language handover record that travels with a change from gate to gate: link and version, from/to gate, asked vs. done, decisions and open questions, evidence and who signed off. Drafted by the AI agent, signed by the human at each human gate. |
-| DORA                    | DevOps Research and Assessment: the four standard delivery metrics — lead time for changes, deployment frequency, change failure rate and time to restore.                                                          |
-| Ekiden                  | A Japanese long-distance relay race in which runners pass a sash (tasuki) from one to the next.                                                                                                                     |
-| Finder AI agent         | An AI review agent that acts as the red team: it assumes the code has bugs and searches for them, each with one angle (e.g. correctness, security).                                                                 |
-| Implementation contract | The approved, versioned specification that AI agents build and verify against. Once approved it is frozen; any change stops the build until the revised spec is approved again.                                     |
-| Kantoku                 | 監督, the coach of an ekiden team. Here the Scrum Master / Agile Coach role (human) that keeps work flowing and coaches the team in working with AI agents.                                                         |
-| Non-goals               | What is explicitly out of scope for a change, so the AI agent adds no unasked changes.                                                                                                                              |
-| PR                      | Pull Request: a proposed code change on a branch that is reviewed before it is merged.                                                                                                                              |
-| Refute AI agent         | A fresh AI review agent that tries to prove each finding wrong against the real code; only findings that survive are reported.                                                                                      |
-| Repo                    | Repository: the version-controlled store (e.g. Git) of a project's code, specs, tests and context files.                                                                                                            |
-| Reporting AI agent      | The AI review agent that deduplicates the surviving findings, ranks them by severity and posts them to the PR as "confirmed" or "plausible".                                                                        |
-| SDLC                    | Software Development Life Cycle: the phases a change goes through from idea to running in production (here: Discover, Specify, Design, Plan, Build, Verify, Review, Release, Operate, Learn).                       |
-| Specification           | The written description of what a change must do: intent, acceptance criteria, non-goals and impact level; versioned in the repo.                                                                                   |
-| Tasuki                  | 襷, the sash passed between ekiden runners. Here the agile way of working for the AI SDLC: Kanban-style flow, milestones of about 4 weeks as the planning unit and a fixed cadence for refinement, demo and retros. |
-| Verification            | Checking that what was built matches the specification: deterministic CI checks, AI agent review and human review.                                                                                                  |
+| DORA                    | DevOps Research and Assessment: the four standard delivery metrics — lead time for changes, deployment frequency, change failure rate and time to restore.                                                                                                        |
+| Ekiden                  | A Japanese long-distance relay race in which runners pass a sash (tasuki) from one to the next.                                                                                                                                                                   |
+| Finder AI agent         | An AI review agent that acts as the red team: it assumes the code has bugs and searches for them, each with one angle (e.g. correctness, security).                                                                                                               |
+| Implementation contract | The approved, versioned specification that AI agents build and verify against. Once approved it is frozen; any change stops the build until the revised spec is approved again.                                                                                   |
+| Kantoku                 | 監督, the coach of an ekiden team. Here the Scrum Master / Agile Coach role (human) that keeps work flowing and coaches the team in working with AI agents.                                                                                                       |
+| Non-goals               | What is explicitly out of scope for a change, so the AI agent adds no unasked changes.                                                                                                                                                                            |
+| PR                      | Pull Request: a proposed code change on a branch that is reviewed before it is merged.                                                                                                                                                                            |
+| Refute AI agent         | A fresh AI review agent that tries to prove each finding wrong against the real code; only findings that survive are reported.                                                                                                                                    |
+| Repo                    | Repository: the version-controlled store (e.g. Git) of a project's code, specs, tests and context files.                                                                                                                                                          |
+| Reporting AI agent      | The AI review agent that deduplicates the surviving findings, ranks them by severity and posts them to the PR as "confirmed" or "plausible".                                                                                                                      |
+| SDLC                    | Software Development Life Cycle: the phases a change goes through from idea to running in production (here: Discover, Specify, Design, Plan, Build, Verify, Review, Release, Operate, Learn).                                                                     |
+| Specification           | The written description of what a change must do: intent, acceptance criteria, non-goals and impact level; versioned in the repo.                                                                                                                                 |
+| Tasuki                  | 襷, the sash passed between ekiden runners. Here the agile way of working for the AI SDLC: Kanban-style flow, milestones of about 4 weeks as the planning unit and a fixed cadence for refinement, demo and retros.                                               |
+| Verification            | Checking that what was built matches the specification: deterministic CI checks, AI agent review and human review.                                                                                                                                                |
 
 ## Create a PDF
 
